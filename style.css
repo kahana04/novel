@@ -1,0 +1,136 @@
+﻿@font-face {
+    font-family: "Syugou";
+    src: url("fonts/syugou.ttf") format("truetype");
+}
+
+/* ===== 全体 ===== */
+body {
+    font-family: sans-serif;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    /* ドット背景 */
+    background-color: #fff0f6;
+    background-image: radial-gradient(#ffb6c1 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+/* ===== メインタイトル（h1） ===== */
+h1 {
+    font-family: "Syugou", sans-serif;
+    font-size: 34px;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* ===== 見出し（h2 / h3） ===== */
+h2,
+h3 {
+    font-family: "Syugou", sans-serif;
+    letter-spacing: 1px;
+    margin-top: 24px;
+}
+
+/* ===== 戻るリンク・通常リンク ===== */
+a {
+    font-family: "Syugou", sans-serif;
+    text-decoration: none;
+    color: #333;
+}
+
+    a:hover {
+        opacity: 0.7;
+    }
+
+/* ===== ナビ（index用） ===== */
+nav {
+    text-align: center;
+    margin-bottom: 24px;
+    font-family: "Syugou", sans-serif;
+}
+
+    nav a {
+        margin: 0 10px;
+        font-size: 18px;
+    }
+
+/* ===== 入力欄 ===== */
+input,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: sans-serif;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+/* ===== ボタン ===== */
+button {
+    background: #ffb6c1;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    font-family: sans-serif;
+}
+
+    button:hover {
+        opacity: 0.85;
+    }
+
+/* ===== 作者専用 ===== */
+.authorOnly {
+    display: block;
+}
+
+
+/* ===== 小説・キャラ枠 ===== */
+.novel,
+.characterItem,
+.characterViewItem {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* ===== キャラ表示 ===== */
+.characterItem,
+.characterViewItem {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+/* ===== 画像 ===== */
+img {
+    width: 80px;
+    border-radius: 10px;
+}
+
+/* ===== 小説本文 ===== */
+#novelBody {
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+/* ===== 小説ヘッダー ===== */
+.novelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== ページ送り ===== */
+.pageNav {
+    text-align: center;
+    margin-top: 20px;
+}

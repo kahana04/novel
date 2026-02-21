@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>夢小説サイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="siteTitle">夢小説サイト</h1>
+
+    <nav>
+        <a href="characters.html">登場人物管理</a> |
+        <a href="novel_post.html">小説投稿</a>
+    </nav>
+
+    <!-- 小説一覧 -->
+    <h2>投稿一覧</h2>
+    <div id="novels"></div>
+
+    <!-- 登場人物一覧 -->
+    <h2>登場人物</h2>
+    <div id="characterList"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // DOM読み込み後に表示更新
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof renderList === "function") renderList();
+            if (typeof renderCharacterList === "function") renderCharacterList();
+        });
+    </script>
+</body>
+</html>

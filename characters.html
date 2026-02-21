@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>登場人物管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="location.href='index.html'">← 戻る</button>
+
+    <h1>登場人物管理</h1>
+
+    <h2>登録 / 編集</h2>
+    <input id="charName" placeholder="名前">
+    <textarea id="charDesc" placeholder="設定"></textarea>
+    <input type="file" id="charImage" accept="image/*">
+    <img id="charPreview" style="display:none; width:50px; height:50px; border-radius:5px;">
+
+    <button id="saveCharBtn">保存</button>
+
+    <h2>一覧</h2>
+    <div id="characterHome"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const charName = document.getElementById("charName");
+            const charDesc = document.getElementById("charDesc");
+            const charImageInput = document.getElementById("charImage");
+            const charPreviewImg = document.getElementById("charPreview");
+            const saveBtn = document.getElementById("saveCharBtn");
+            const characterHome = document.getElementById("characterHome");
+
+            // 登場人物データ取得
+            let characters = JSON.parse(localStorage.getItem("characters") || "[]");
+            let editingCharId = null; // 編集中のキャラID
+
+            // 画像選択時にプレビュー表示
+            charImageInput.addEventListener("change", () => {
+                const file = charImageInput.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = e => {
+                    charPreviewImg.src = e.target.result;
+                    charPreviewImg.style.display = "block";
+                };
+                reader.readAsDataURL(file); // base64に変換
+            });
+
+            // 登場人物一覧描画
+            function renderCharacterHome() {
+                characterHome.innerHTML = "";
+                characters.forEach((c, index) => {
+                    const div = document.createElement("div");
+                    div.innerHTML = `
+                            ${c.img ? `<img src="${c.img}" style="width:50px; height:50px; border-radius:5px;">` : ""}
+                            <b>${c.name}</b>
+                            <p>${c.desc}</p>
+                            <button data-id="${c.id}" class="editBtn">編集</button>
+                            <button data-id="${c.id}" class="deleteBtn">削除</button>
+                            <hr>
+                        `;
+                    characterHome.appendChild(div);
+                });
+
+                // 削除ボタン
+                document.querySelectorAll(".deleteBtn").forEach(btn => {
+                    btn.addEventListener("click", e => {
+                        const id = Number(e.target.dataset.id);
+                        if (!confirm("削除しますか？")) return;
+                        characters = characters.filter(c => c.id !== id);
+                        localStorage.setItem("characters", JSON.stringify(characters));
+                        renderCharacterHome();
+                    });
+                });
+
+                // 編集ボタン
+                document.querySelectorAll(".editBtn").forEach(btn => {
+                    btn.addEventListener("click", e => {
+                        const id = Number(e.target.dataset.id);
+                        const char = characters.find(c => c.id === id);
+                        if (!char) return;
+                        editingCharId = char.id;
+                        charName.value = char.name;
+                        charDesc.value = char.desc;
+                        if (char.img) {
+                            charPreviewImg.src = char.img;
+                            charPreviewImg.style.display = "block";
+                        } else {
+                            charPreviewImg.src = "";
+                            charPreviewImg.style.display = "none";
+                        }
+                    });
+                });
+            }
+
+            // 保存ボタン
+            saveBtn.addEventListener("click", () => {
+                const name = charName.value.trim();
+                const desc = charDesc.value.trim();
+                if (!name) return alert("名前必須");
+
+                const data = {
+                    id: editingCharId ?? Date.now(),
+                    name,
+                    desc,
+                    img: charPreviewImg.src || "" // プレビュー画像を保存
+                };
+
+                if (editingCharId != null) {
+                    const i = characters.findIndex(c => c.id === editingCharId);
+                    characters[i] = data;
+                } else {
+                    characters.push(data);
+                }
+
+                localStorage.setItem("characters", JSON.stringify(characters));
+
+                // 入力欄クリア
+                charName.value = "";
+                charDesc.value = "";
+                charPreviewImg.src = "";
+                charPreviewImg.style.display = "none";
+                editingCharId = null;
+
+                renderCharacterHome();
+            });
+
+            renderCharacterHome(); // 初期描画
+        });
+    </script>
+</body>
+</html>

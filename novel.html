@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>小説本文</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="location.href='index.html'">← 戻る</button>
+
+    <h2 id="novelTitle"></h2>
+    <div id="novelBody"></div>
+
+    <div class="pageNav">
+        <button onclick="prevPage()">← 前</button>
+        <span id="pageInfo"></span>
+        <button onclick="nextPage()">次 →</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => loadNovel());
+    </script>
+</body>
+</html>

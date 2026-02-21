@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>小説投稿</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="location.href='index.html'">← 戻る</button>
+
+    <h1 id="pageTitle">小説投稿</h1>
+
+    <input id="title" placeholder="タイトル">
+
+    <h3>本文</h3>
+    <div id="pages"></div>
+    <button id="addPageBtn">＋ ページ追加</button>
+
+    <br>
+    <button id="saveBtn">投稿 / 保存</button>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(location.search);
+            const editIndex = params.get("edit");
+            const pagesDiv = document.getElementById("pages");
+            const titleInput = document.getElementById("title");
+
+            pagesDiv.innerHTML = "";
+
+            if (editIndex !== null && !isNaN(editIndex)) {
+                // 編集モード
+                editingNovelIndex = Number(editIndex);
+                const n = novels[editingNovelIndex];
+                document.getElementById("pageTitle").innerText = "小説編集";
+                titleInput.value = n.title; // 既存タイトルをセット
+                n.pages.forEach(p => addPage(p)); // 既存ページの下に追加
+            } else {
+                // 新規モード
+                editingNovelIndex = null;
+                document.getElementById("pageTitle").innerText = "新規小説投稿";
+                titleInput.value = "";   // ← 新規時はタイトルを空にする
+                addPage(); // 空の本文欄1つ
+            }
+
+            // ページ追加ボタン
+            document.getElementById("addPageBtn").addEventListener("click", () => addPage());
+
+            // 保存ボタン
+            document.getElementById("saveBtn").addEventListener("click", () => saveNovel());
+        });
+    </script>
+</body>
+</html>
